@@ -2150,22 +2150,3 @@
   </script>
 </body>
 </html>
-```
-
-### 1. Perbaikan Output Kartu Persediaan FIFO (Tampilan Layar, Export Excel `.xlsx`, dan Export PDF)
-Format pada menu **`5. Kartu Persediaan (FIFO)`** kini telah disusun persis mengikuti standar kartu persediaan perpetual pada gambar referensi kamu:
-* **Struktur Header 2 Tingkat:**
-  * Tingkat 1: **`Tanggal`** | **`Pembelian`** | **`Harga Pokok Penjualan`** | **`Persediaan`**
-  * Tingkat 2 (Sub-kolom): **`Unit` | `Harga/Unit (Rp)` | `Total Harga (Rp)`** pada masing-masing bagian.
-* **Lapisan Batch FIFO (*Multi-Layer*) pada Kolom Persediaan:** Setiap kali terjadi pembelian dengan harga beli berbeda (misalnya saldo awal Rp 34.000, restock Rp 35.000, dan restock Rp 36.000), sistem memisahkan tiap lapisan harga secara bertingkat di kolom **Persediaan**, dan mengeluarkan lapisan paling atas (*First-In*) terlebih dahulu saat terjadi penjualan di kolom **Harga Pokok Penjualan**.
-* **Baris Total Otomatis (`<tfoot>`):** Menampilkan rekap total keseluruhan unit & nilai rupiah untuk **Pembelian**, **Harga Pokok Penjualan**, dan **Saldo Akhir Persediaan** di baris paling bawah—baik saat dilihat di layar, diunduh sebagai **Excel (`.xlsx`)** dengan sel tergabung (*merged header*), maupun dicetak ke **PDF**.
-
----
-
-### 2. Di Mana Terapan *Scheduling Feasibility* Dapat Dilihat?
-Terapan **Scheduling Feasibility (Kelayakan Jadwal)** dapat dilihat secara langsung pada **2 bagian** di dalam sistemmu:
-
-1. **Menu Sidebar `📈 8. Economic & Schedule Feasibility` $\rightarrow$ Bagian `8B. Analisis Kelayakan Jadwal (Scheduling Feasibility)`:**
-   * Menampilkan tabel jadwal terstruktur **5 Fase Implementasi selama 8 Minggu** (mulai dari *Fase 1: Analisis Kebutuhan*, *Fase 2: Desain Database & UI*, *Fase 3: Pengembangan Sistem*, *Fase 4: Migrasi Data 30 SKU & UAT*, hingga *Fase 5: Pelatihan Kasir & Go-Live*) beserta durasi tiap fase dan status penyelesaiannya.
-2. **Penerapan Jadwal Operasional Nyata di Dalam Data Sistem (6 Bulan Berjalan):**
-   * Jejak waktu (*timeline*) operasional toko selama 6 bulan penuh (**Mei – Oktober/November 2026**) terlihat secara konsisten pada kolom **Tanggal** di menu **`2. Pembelian & Restock`**, **`3. Penjualan / POS`**, **`5. Kartu Persediaan (FIFO)`**, serta pada grafik bulanan di **`Dashboard Omzet & Solusi`**.
